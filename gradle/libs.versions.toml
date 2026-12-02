@@ -9,7 +9,7 @@ kotlin = "2.5.0"
 kover = "0.9.11"
 ktfmt = "0.29.0"
 maven-publish = "0.37.0"
-mockk = "1.14.12"
+mockk = "1.14.13"
 
 [libraries]
 bytebuddy = { module = "net.bytebuddy:byte-buddy", version.ref = "bytebuddy" }
