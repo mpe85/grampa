@@ -98,7 +98,10 @@ class GrampaTests :
             }
 
             open class SubGrammar : SuperGrammar() {
-                override fun start() = super.start().also { it.toString() }
+                override fun start() =
+                    super.start().also {
+                        val _ = it.toString()
+                    }
             }
             SuperGrammar::class.createGrammar().apply {
                 verifyRules()
