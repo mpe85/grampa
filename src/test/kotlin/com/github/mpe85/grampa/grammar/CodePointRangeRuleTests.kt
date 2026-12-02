@@ -31,7 +31,7 @@ class CodePointRangeRuleTests :
         }
         "CodePointRange rule does not match codepoint below of range" {
             checkAll(Arb.set(legalCodePoints(), 3..3)) { codepoints ->
-                val (below, lower, upper) =
+                val [below, lower, upper] =
                     codepoints
                         .toList()
                         .map { it.value }
@@ -53,7 +53,7 @@ class CodePointRangeRuleTests :
         }
         "CodePointRange rule does not match codepoint above of range" {
             checkAll(Arb.set(legalCodePoints(), 3..3)) { codepoints ->
-                val (lower, upper, above) =
+                val [lower, upper, above] =
                     codepoints
                         .toList()
                         .map { it.value }
@@ -92,7 +92,7 @@ class CodePointRangeRuleTests :
         }
         "CodePointRange rule throws exception when lower bound is higher than higher bound" {
             checkAll(Arb.set(legalCodePoints(), 2..2)) { codePoints ->
-                val (low, high) =
+                val [low, high] =
                     codePoints.toList().map { it.value }.sorted().let { it[0] to it[1] }
                 shouldThrow<IllegalArgumentException> {
                     Parser(

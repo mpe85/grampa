@@ -30,7 +30,7 @@ class CharRangeRuleTests :
         }
         "CharRange rule does not match character below of range" {
             checkAll(Arb.set(Arb.char(), 3..3)) { chars ->
-                val (below, lower, upper) =
+                val [below, lower, upper] =
                     chars.toList().sorted().let { Triple(it[0], it[1], it[2]) }
                 Parser(
                         object : AbstractGrammar<Unit>(), ValidGrammar {
@@ -48,7 +48,7 @@ class CharRangeRuleTests :
         }
         "CharRange rule does not match character above of range" {
             checkAll(Arb.set(Arb.char(), 3..3)) { chars ->
-                val (lower, upper, above) =
+                val [lower, upper, above] =
                     chars.toList().sorted().let { Triple(it[0], it[1], it[2]) }
                 Parser(
                         object : AbstractGrammar<Unit>(), ValidGrammar {
@@ -83,7 +83,7 @@ class CharRangeRuleTests :
         }
         "CharRange rule throws exception when lower bound is higher than higher bound" {
             checkAll(Arb.set(Arb.char(), 2..2)) { chars ->
-                val (low, high) = chars.sorted().let { it[0] to it[1] }
+                val [low, high] = chars.sorted().let { it[0] to it[1] }
                 shouldThrow<IllegalArgumentException> {
                     Parser(
                         object : AbstractGrammar<Unit>(), ValidGrammar {
