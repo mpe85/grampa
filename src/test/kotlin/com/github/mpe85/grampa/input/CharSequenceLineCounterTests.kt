@@ -12,7 +12,7 @@ class CharSequenceLineCounterTests :
             CharSequenceLineCounter(" \n").lineCount shouldBe 1
             CharSequenceLineCounter("\n").lineCount shouldBe 1
             CharSequenceLineCounter("\n ").lineCount shouldBe 2
-            CharSequenceLineCounter("foo\n  \nbar\n  ").lineCount shouldBe 4
+            CharSequenceLineCounter("""foo${'\n'}  ${'\n'}bar${'\n'}  """).lineCount shouldBe 4
         }
         "Get position" {
             CharSequenceLineCounter("foo\nbar").apply {
@@ -53,7 +53,7 @@ class CharSequenceLineCounterTests :
                     toString() shouldBe "InputPosition(line=2, column=3)"
                 }
             }
-            CharSequenceLineCounter("\n\n\n").apply {
+            CharSequenceLineCounter("""${'\n'}${'\n'}${'\n'}""").apply {
                 lineCount shouldBe 3
                 getPosition(0).apply {
                     line shouldBe 1
