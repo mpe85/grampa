@@ -28,7 +28,9 @@ public class CharSequenceLineCounter(private val input: CharSequence) : LineCoun
             lines.floorEntry(checkBounds(index)).let { InputPosition(it.value, index - it.key + 1) }
         }
 
-    private fun checkBounds(index: Int) = index.also { input[it] }
+    private fun checkBounds(index: Int) = index.also {
+        val _ = input[it]
+    }
 
     private companion object {
         private val REGEX = Regex(".*?(?:\r\n|\r|\n)|.+$")
