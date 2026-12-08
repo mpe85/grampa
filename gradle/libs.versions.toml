@@ -1,7 +1,7 @@
 [versions]
 bytebuddy = "1.18.16"
 detekt = "2.0.0-alpha.7"
-dokka = "2.3.0"
+dokka = "2.3.1"
 eventbus = "3.3.1"
 icu4j = "79.1"
 kotest = "6.2.7"
